@@ -1,63 +1,70 @@
 <?php
-namespace pbo\marketplace;
-trait produk {
-    //Property
+
+namespace Pbo\Marketplace;
+
+trait Produk{
+
+    //property
     private string $kode;
     private string $nama;
     private int $harga;
-    private int $stock;
-
-
-//constant
-
-    
-    public function __construct(){
+    private int $stok;
+   
+    //Constant
+    public const PAJAK = 0.11;
+    public function __construct() {
         
     }
 
     //setter
-    public function setKode($kode){
-    $this->kode = $kode;
-    return $this;
-    }
-    public function setNama($nama){
-    $this->nama = $nama;
-    return $this;
-    }
-    public function setHarga($harga){
-    if($harga <=0){
-        echo"harga tidak boleh 0";
-        exit();}
-    $this->harga = $harga;
-    return $this;
-    }
-    public function setStok($stock){
-        if($stock <= 0){
-            echo "stok tidak boleh 0";
-            exit();}
-    $this->stock = $stock;
-    return $this;
+    public function setKode($kode) {
+        $this->kode = $kode;
+        return $this;
     }
 
-//getter
-    public function getKode(){
+    public function setNama($nama) {
+        $this->nama = $nama;
+        return $this;
+    }
+
+    public function setHarga($harga) {
+        if($harga <= 0) {
+            echo "harga tidak boleh 0";
+            exit();
+        }
+        $this->harga = $harga;
+        return $this;
+    }
+
+    public function setStok($stok) {
+        if($stok <= 0) {
+            echo "stok tidak boleh 0";
+            exit();
+        }
+        $this->stok = $stok;
+        return $this;
+    }
+
+    //getter
+    public function getKode() {
         return $this->kode;
     }
-    public function getNama(){
+    public function getNama() {
         return $this->nama;
     }
-    public function getHarga(){
+    public function getHarga() {
         return $this->harga;
     }
-    public function getStok(){
-        return $this->stock;
+    public function getStok() {
+        return $this->stok;
     }
 
-    public function pajak(){
-        return self::PAJAK * 100;
+    
+    public function pajak() {
+        return self::PAJAK * 100; 
     }
-    public function total(){
+
+    public function total (){
         return $this->harga + ($this->harga * self::PAJAK);
     }
 }
-
